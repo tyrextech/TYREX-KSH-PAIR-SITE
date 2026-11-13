@@ -1,24 +1,43 @@
+
 const express = require('express');
+const bodyParser = require('body-parser');
+const EventEmitter = require('events');
+
 const app = express();
-__path = process.cwd()
-const bodyParser = require("body-parser");
-const port = process.env.PORT || 8000;
-let server = require('./qr'),
-code = require('./pair');
-require('events').EventEmitter.defaultMaxListeners = 500;
-app.use(express.static(__path));
-app.use('/qr', server);
-app.use('/code', code);
-app.use('/pair',async (req, res, next) => {
-res.sendFile(__path + '/pair.html')
-})
-app.use('/',async (req, res, next) => {
-res.sendFile(__path + '/main.html')
-})
+const path = require('path');
+
+const PORT = process.env.PORT || 8000;
+const ROOT = process.cwd();
+
+EventEmitter.defaultMaxListeners = 500;
+
+// Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.listen(port, () => {
-    console.log(`📡 Connected on http://localhost:` + port)
-})
 
-module.exports = app
+// Static files
+app.use(express.static(ROOT));
+
+// Routes
+const qr = require('./qr');
+const pair = require('./pair');
+
+app.use('/qr', qr);
+app.use('/code', pair);
+
+// Pair page
+app.get('/pair', (req, res) => {
+    res.sendFile(path.join(ROOT, 'pair.html'));
+});
+
+// Home page
+app.get('/', (req, res) => {
+    res.sendFile(path.join(ROOT, 'main.html'));
+});
+
+// Start server
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`TYREX KSH SERVER running on port ${PORT}`);
+});
+
+module.exports = app;

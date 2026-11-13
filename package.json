@@ -1,29 +1,27 @@
+
 {
-    "name": "Tyrex-Ksh-session",
-    "description": "Tyrex Ultra WhatsApp session generator",
-    "version": "1.0.0",
-    "main": "./index.js",
-    "engines": {
-        "node": "20.x",
-        "npm": "10.x"
-    },
-    "scripts": {
-        "start": "node index.js",
-        "install": "npm install --ignore-scripts",
-        "heroku-postbuild": "npm rebuild --ignore-scripts"
-    },
-    "author": "Tyrex Ultra",
-    "license": "GPL-3.0",
-    "dependencies": {
-        "@whiskeysockets/baileys": "^6.7.16",
-        "qrcode": "^1.5.3",
-        "awesome-phonenumber": "^2.64.0",
-        "pino": "^8.1.0",
-        "phone": "3.1.30",
-        "jimp": "1.6.0",
-        "body-parser": "^1.20.1",
-        "pastebin-js": "^1.0.6",
-        "express": "^4.18.1",
-        "path": "^0.12.7"
-    }
+  "name": "Tyrex-Ksh-session",
+  "description": "Tyrex Ultra WhatsApp session generator",
+  "version": "1.0.0",
+  "main": "./index.js",
+  "engines": {
+    "node": "20.x",
+    "npm": "10.x"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "Tyrex Ultra",
+  "license": "GPL-3.0",
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.17.16",
+    "qrcode": "^1.5.3",
+    "awesome-phonenumber": "^2.64.0",
+    "pino": "^8.1.0",
+    "phone": "3.1.30",
+    "jimp": "0.16.13",
+    "body-parser": "^1.20.1",
+    "pastebin-js": "^1.0.6",
+    "express": "^4.18.1"
+  }
 }

@@ -5,7 +5,11 @@
     "repository": "https://github.com/bugvirustechtyrex-bit/TYREX_KSH-TKT",
     "keywords": ["TYREX-BOT"],
     "success_url": "/", 
-    "buildpacks": [{ "url": "https://github.com/heroku/heroku-buildpack-nodejs#latest" } ],
+    "buildpacks": [
+        { 
+            "url": "heroku/nodejs" 
+        } 
+    ],
     "env": {      
       "PORT": {
         "description": "Port for web app.4000,5000,3000... any!",
@@ -18,5 +22,4 @@
         "required": false 
       }
     }   
-
 }

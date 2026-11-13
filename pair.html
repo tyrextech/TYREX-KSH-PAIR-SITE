@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TYREX_KSH TECH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a12;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: 
+        linear-gradient(135deg, #0a0a12 0%, #1a0a2e 25%, #0a1a2e 50%, #1a0a2e 75%, #0a0a12 100%);
+      background-size: 400% 400%;
+      animation: bgShift 15s ease-in-out infinite;
+    }
+
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+
+    .orb-1 { width: 300px; height: 300px; background: rgba(0, 255, 157, 0.15); top: -100px; left: -100px; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(138, 43, 226, 0.12); bottom: -150px; right: -150px; animation-delay: -5s; }
+    .orb-3 { width: 250px; height: 250px; background: rgba(0, 200, 255, 0.10); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -10s; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 440px;
+      width: 100%;
+      padding: 35px 28px 28px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 33px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0, 255, 157, 0.3), rgba(138, 43, 226, 0.3), rgba(0, 200, 255, 0.3), rgba(255, 0, 150, 0.2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .card:hover { transform: translateY(-4px); }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 16px;
+    }
+
+    .avatar-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #00ff9d, #8a2be2, #00c8ff, #ff0096, #00ff9d);
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: url('https://i.ibb.co/0przShNX/Tyrex-Ksh-Tech.jpg') center/cover no-repeat;
+      position: relative;
+      z-index: 1;
+      border: 2px solid rgba(0, 0, 0, 0.8);
+    }
+
+    .title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00ff9d, #00c8ff, #8a2be2, #ff0096);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4s ease-in-out infinite;
+      letter-spacing: 1px;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .sub {
+      font-size: 0.6rem;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      font-weight: 300;
+    }
+
+    .sub i { color: #00ff9d; margin: 0 4px; }
+
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 30px;
+      padding: 6px 16px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00ff9d;
+      animation: pulse 1.8s ease-in-out infinite;
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.3);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.2; transform: scale(1.4); }
+    }
+
+    .status span {
+      font-size: 0.6rem;
+      color: rgba(255, 255, 255, 0.3);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 1px;
+    }
+
+    .input-group {
+      display: flex;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50px;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.4s ease;
+      margin-bottom: 14px;
+    }
+
+    .input-group:focus-within {
+      border-color: rgba(0, 255, 157, 0.2);
+      box-shadow: 0 0 30px rgba(0, 255, 157, 0.04);
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 13px 18px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      outline: none;
+      min-width: 0;
+    }
+
+    .input-group input::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+    }
+
+    .input-group button {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #00ff9d, #00c8ff);
+      border: none;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #000;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .input-group button:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 40px rgba(0, 255, 157, 0.2);
+    }
+
+    .input-group button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #result {
+      min-height: 55px;
+      margin-top: 4px;
+    }
+
+    .code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .code-box:hover {
+      border-color: rgba(0, 255, 157, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      transform: scale(1.01);
+    }
+
+    .code-box .code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #00ff9d;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(0, 255, 157, 0.15);
+    }
+
+    .code-box .copy-btn {
+      font-size: 0.6rem;
+      color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .code-box:hover .copy-btn {
+      color: #00ff9d;
+      border-color: rgba(0, 255, 157, 0.1);
+    }
+
+    /* ===== INSTRUCTIONS - STEP BY STEP ===== */
+    .instructions {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 16px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      text-align: left;
+    }
+
+    .instructions.show {
+      display: block;
+      animation: fadeUp 0.5s ease;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .instructions .step-title {
+      color: #00ff9d;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .instructions .step-title i {
+      font-size: 1rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+    }
+
+    .step-number {
+      min-width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #00ff9d, #00c8ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+    }
+
+    .step-content strong {
+      color: #00ff9d;
+      font-weight: 600;
+    }
+
+    .step-content .highlight {
+      color: #7eb8ff;
+      font-weight: 600;
+    }
+
+    .step-content .whatsapp-icon {
+      color: #25D366;
+      margin: 0 2px;
+    }
+
+    /* ===== LINKS ===== */
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      color: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+      font-size: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.3s ease;
+      font-weight: 300;
+    }
+
+    .links a:hover {
+      color: #00ff9d;
+      transform: translateY(-2px);
+    }
+
+    .links a i { font-size: 0.85rem; }
+
+    .footer {
+      margin-top: 14px;
+      font-size: 0.5rem;
+      color: rgba(255, 255, 255, 0.1);
+      letter-spacing: 2px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .footer a {
+      color: rgba(0, 255, 157, 0.3);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer a:hover { color: #00ff9d; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .card { padding: 25px 16px 20px; }
+      .title { font-size: 1.2rem; }
+      .avatar-wrapper { width: 80px; height: 80px; }
+      .input-group { flex-direction: column; background: transparent; border: none; gap: 6px; }
+      .input-group input {
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 40px;
+        padding: 13px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .input-group button { border-radius: 40px; padding: 13px; width: 100%; }
+      .code-box .code { font-size: 0.95rem; }
+      .step-content { font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="card">
+
+    <div class="avatar-wrapper">
+      <div class="avatar"></div>
+    </div>
+
+    <div class="title">TYREX_KSH TECH</div>
+    <div class="sub"><i class="fas fa-bolt"></i> secure session <i class="fas fa-bolt"></i></div>
+
+    <div class="status">
+      <div class="dot"></div>
+      <span>● system online</span>
+    </div>
+
+    <div class="input-group">
+      <input type="tel" id="number" placeholder="255XXXXXXXXX" autocomplete="off" />
+      <button id="submit"><i class="fas fa-link"></i> PAIR CODE</button>
+    </div>
+
+    <div id="result"></div>
+
+    <!-- ===== STEP BY STEP INSTRUCTIONS ===== -->
+    <div class="instructions" id="instructions">
+      <div class="step-title">
+        <i class="fas fa-phone" style="color:#25D366;"></i>
+        HOW TO USE YOUR CODE
+        <i class="fas fa-phone" style="color:#25D366;"></i>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          Open <strong>WhatsApp</strong> <i class="fab fa-whatsapp whatsapp-icon"></i> on your <strong>phone</strong>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          Tap the <strong>three dots</strong> <i class="fas fa-ellipsis-v" style="color:#888;"></i> (menu) at the top right corner
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          Select <strong class="highlight">"Linked Devices"</strong> <i class="fas fa-link" style="color:#7eb8ff;"></i>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          Tap <strong class="highlight">"Link a Device"</strong> <i class="fas fa-plus-circle" style="color:#7eb8ff;"></i>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          Tap <strong class="highlight">"Link with phone number instead"</strong> <i class="fas fa-phone" style="color:#7eb8ff;"></i>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          Enter the <strong>8-digit code</strong> <i class="fas fa-key" style="color:#00ff9d;"></i> shown above
+        </div>
+      </div>
+
+      <div class="step-item" style="border-bottom: none; padding-bottom: 4px;">
+        <div class="step-number" style="background: linear-gradient(135deg, #ff0096, #ff6b35);">✓</div>
+        <div class="step-content" style="color: #00ff9d; font-weight: 600;">
+          Your <strong>session ID</strong> will arrive on WhatsApp shortly!
+        </div>
+      </div>
+    </div>
+
+    <div class="links">
+      <a href="https://whatsapp.com/channel/0029VbBG4gfISTkCpKxyMH02" target="_blank">
+        <i class="fab fa-whatsapp"></i> Channel
+      </a>
+      <a href="https://chat.whatsapp.com/CGJQ0TGin3w4FmG3bKZ2d3" target="_blank">
+        <i class="fas fa-users"></i> Group
+      </a>
+      <a href="https://github.com/bugvirustechtyrex-bit/TYREX_KSH-TKT" target="_blank">
+        <i class="fab fa-github"></i> Repo
+      </a>
+      <a href="https://wa.me/243812939250" target="_blank">
+        <i class="fas fa-user-cog"></i> Owner
+      </a>
+    </div>
+
+    <div class="footer">
+      © 2025 <a href="#">TYREX_KSH</a> • secure
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
+  <script>
+    (function() {
+      const result = document.getElementById('result');
+      const submitBtn = document.getElementById('submit');
+      const numberInput = document.getElementById('number');
+      const instructions = document.getElementById('instructions');
+
+      async function copyCode(code) {
+        try {
+          await navigator.clipboard.writeText(code);
+          const btn = document.querySelector('.copy-btn');
+          if (btn) {
+            const original = btn.textContent;
+            btn.textContent = '✅ COPIED';
+            btn.style.color = '#00ff9d';
+            setTimeout(() => {
+              btn.textContent = original;
+              btn.style.color = 'rgba(255,255,255,0.3)';
+            }, 1500);
+          }
+        } catch {
+          alert('✅ Code: ' + code);
+        }
+      }
+
+      window.copyCode = copyCode;
+
+      submitBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        instructions.classList.remove('show');
+
+        const raw = numberInput.value.replace(/[^0-9]/g, '');
+        if (!raw) {
+          result.innerHTML = `<div style="color:#ff6b6b; font-size:0.8rem; padding:8px;">⚠️ Enter your WhatsApp number</div>`;
+          return;
+        }
+        if (raw.length < 9) {
+          result.innerHTML = `<div style="color:#ff6b6b; font-size:0.8rem; padding:8px;">⚠️ Invalid number (use country code e.g., 255...)</div>`;
+          return;
+        }
+
+        result.innerHTML = `<div style="color:#00ff9d; font-size:0.8rem; padding:8px;"><i class="fas fa-spinner fa-spin"></i> Generating code...</div>`;
+        submitBtn.disabled = true;
+
+        try {
+          const { data } = await axios(`/code?number=${raw}`);
+          const code = data.code || 'Service Unavailable';
+
+          if (code === 'Service Unavailable') {
+            result.innerHTML = `<div style="color:#ff6b6b; font-size:0.8rem; padding:8px;">⚠️ Service unavailable. Try again later.</div>`;
+            return;
+          }
+
+          result.innerHTML = `
+            <div class="code-box" onclick="copyCode('${code}')">
+              <span class="code">🔐 ${code}</span>
+              <span class="copy-btn"><i class="fas fa-copy"></i> COPY</span>
+            </div>
+          `;
+
+          instructions.classList.add('show');
+          numberInput.value = '+' + raw;
+          numberInput.style.color = 'rgba(255,255,255,0.8)';
+
+          // Scroll to instructions
+          instructions.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        } catch (error) {
+          console.error(error);
+          result.innerHTML = `<div style="color:#ff6b6b; font-size:0.8rem; padding:8px;">⚠️ Connection error. Please try again.</div>`;
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      numberInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') submitBtn.click();
+      });
+
+      numberInput.focus();
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,24 +1,17 @@
 const express = require('express');
-const app = express();
-__path = process.cwd()
-const bodyParser = require("body-parser");
-const port = process.env.PORT || 8000;
-let server = require('./qr'),
-code = require('./pair');
-require('events').EventEmitter.defaultMaxListeners = 500;
-app.use(express.static(__path));
-app.use('/qr', server);
-app.use('/code', code);
-app.use('/pair',async (req, res, next) => {
-res.sendFile(__path + '/pair.html')
-})
-app.use('/',async (req, res, next) => {
-res.sendFile(__path + '/main.html')
-})
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
-app.listen(port, () => {
-    console.log(`📡 Connected on http://localhost:` + port)
-})
+const path = require('path');
+const qrRoute = require('./qr');
+const pairRoute = require('./pair');
 
-module.exports = app
+const app = express();
+const port = process.env.PORT || 8000;
+
+// Usitumie express.static kwenye folder nzima: ingeonyesha temp/creds.json kwa kila mtu
+app.use('/qr', qrRoute);
+app.use('/code', pairRoute);
+app.get('/pair', (req, res) => res.sendFile(path.join(__dirname, 'pair.html')));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'main.html')));
+
+app.listen(port, () => console.log(`📡 Server running on port ${port}`));
+
+module.exports = app;

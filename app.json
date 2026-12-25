@@ -1,25 +1,10 @@
 {
-    "name": "Tyrex-session",
-    "description": "a session generator for raven-bot",
-    "logo": "https://i.ibb.co/0przShNX/Tyrex-Ksh-Tech.jpg",
-    "repository": "https://github.com/bugvirustechtyrex-bit/TYREX_KSH-TKT",
-    "keywords": ["TYREX-BOT"],
-    "success_url": "/", 
-    "buildpacks": [
-        { 
-            "url": "heroku/nodejs" 
-        } 
-    ],
-    "env": {      
-      "PORT": {
-        "description": "Port for web app.4000,5000,3000... any!",
-        "value": "5000",
-        "required": false 
-      },
-      "MESSAGE": {
-        "description": "This site is only for session generating",
-        "value": "",
-        "required": false 
-      }
-    }   
+  "name": "Tyrex-session",
+  "description": "a session generator for raven-bot",
+  "logo": "https://i.ibb.co/0przShNX/Tyrex-Ksh-Tech.jpg",
+  "repository": "https://github.com/bugvirustechtyrex-bit/TYREX_KSH-TKT",
+  "keywords": ["TYREX-BOT"],
+  "success_url": "/",
+  "stack": "heroku-24",
+  "buildpacks": [{ "url": "heroku/nodejs" }]
 }

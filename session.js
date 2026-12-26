@@ -82,7 +82,7 @@ async function startSession({ onSocket, onQR, onFail }) {
                         text: '⚡ *TYREX KSH MD* imeunganishwa!\n\n' +
                               '⚠️ Usimpe mtu yeyote SESSION_ID hii.\n' +
                               'Ibandike kwenye SESSION wakati wa deploy.\n\n' +
-                              'Msaada: https://wa.me/243812939250',
+                              'Msaada: https://wa.me/255610744352',
                     }, { quoted: session });
 
                     await delay(15000);
